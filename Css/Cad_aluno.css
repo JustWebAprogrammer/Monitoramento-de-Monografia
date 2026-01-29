@@ -1,0 +1,21 @@
+body{
+    font-family: Arial, sans-serif; display: flex; justify-content: center;
+    align-items: center; height: 100vh; background-color: rgb(204, 204, 222);}
+    h3{ text-align: center;}
+
+input{ padding: 15px; border-radius: 2ch; outline-style: initial; font-size: 15px;}
+    button{
+
+            background-color:  rgb(204, 204, 222);
+            border: none;
+            padding: 5px;
+            width: 100%;
+            border-radius: 10px;
+            color: white;
+            font-size: 15px;
+        }
+        button:hover{
+            background-color: deepskyblue;
+            cursor: pointer;
+        }
+        

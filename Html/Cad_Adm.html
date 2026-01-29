@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../Css/cadastro.css">
+    <title>Cadastro do Administrador</title>
+</head>
+<body>
+    <div class="cadastro-container">
+        <h2>Cadastro do Administrador</h2>
+        <form action="../Php/cad_admin.php" method="POST">
+            <input type="text" name="nome_completo" placeholder="Nome Completo" required>
+            <input type="tel" name="numero_telemovel" placeholder="Número do Telefone" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Senha" required>
+            <input type="password" name="confirm_password" placeholder="Confirmar Senha" required>
+
+            <button type="submit">Cadastrar</button>
+        </form>
+
+        <div class="links">
+            <a href="Login.html">Voltar ao Login</a>
+        </div>
+    </div>
+</body>
+</html>

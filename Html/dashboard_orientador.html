@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Orientador</title>
+    <link rel="stylesheet" href="../Css/dashboard_orientador.css">
+</head>
+<body>
+    <header class="dashboard-header">
+        <h1>Sistema de Controle de Monografias</h1>
+        <div class="user-info">
+            <span>Bem-vindo, <span id="nome-orientador">Orientador</span></span>
+            <a href="../Php/logout.php" class="logout-btn">Sair</a>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <!-- Informações do Orientador -->
+        <section class="info-section">
+            <h2>Minhas Informações</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>Nome:</label>
+                    <span id="info-nome"></span>
+                </div>
+                <div class="info-item">
+                    <label>Email:</label>
+                    <span id="info-email"></span>
+                </div>
+                <div class="info-item">
+                    <label>Telefone:</label>
+                    <span id="info-telefone"></span>
+                </div>
+                <div class="info-item">
+                    <label>Departamento:</label>
+                    <span id="info-departamento"></span>
+                </div>
+            </div>
+            <button class="btn-edit" onclick="editarPerfil()">Editar Perfil</button>
+        </section>
+
+        <!-- Estatísticas -->
+        <section class="stats-section">
+            <h2>Estatísticas de Avaliação</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Pré-Monografias Pendentes</h3>
+                    <div class="stat-number" id="stat-premonografias-pendentes">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Pré-Monografias Aprovadas</h3>
+                    <div class="stat-number" id="stat-premonografias-aprovadas">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Pré-Monografias Rejeitadas</h3>
+                    <div class="stat-number" id="stat-premonografias-rejeitadas">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Pré-Monografias Avaliadas</h3>
+                    <div class="stat-number" id="stat-premonografias-avaliadas">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Monografias em Revisão</h3>
+                    <div class="stat-number" id="stat-monografias-pendentes">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Monografias Aprovadas</h3>
+                    <div class="stat-number" id="stat-monografias-aprovadas">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Monografias Rejeitadas</h3>
+                    <div class="stat-number" id="stat-monografias-rejeitadas">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Monografias Defendidas</h3>
+                    <div class="stat-number" id="stat-monografias-defendidas">0</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pré-Monografias Pendentes -->
+        <section class="students-section">
+            <h2>Pré-Monografias Pendentes</h2>
+            <div class="students-list" id="lista-pendentes">
+                <div class="empty-state">
+                    <p>Nenhuma pré-monografia pendente no momento.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solicitações dos Estudantes -->
+        <section class="requests-section">
+            <h2>Solicitações dos Estudantes</h2>
+            <div class="requests-list" id="lista-solicitacoes">
+                <div class="empty-state">
+                    <p>Nenhuma solicitação pendente.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Alunos Orientados -->
+        <section class="students-section">
+            <h2>Alunos Orientados</h2>
+            <div class="students-list" id="lista-alunos-orientados">
+                <div class="empty-state">
+                    <p>Nenhum aluno orientado ainda.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Disciplinas Responsáveis -->
+        <section class="disciplines-section">
+            <h2>Disciplinas Responsáveis</h2>
+            <div class="disciplines-list" id="lista-disciplinas">
+            <div class="empty-state">
+                    <p>Nenhuma disciplina encontrada para seu departamento.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Histórico de Avaliações -->
+        <section class="history-section">
+            <h2>Histórico de Avaliações</h2>
+            <div class="history-list" id="lista-historico">
+                <div class="empty-state">
+                    <p>Nenhuma avaliação realizada ainda.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal para editar perfil -->
+    <div id="modal-editar" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fecharModal()">&times;</span>
+            <h2>Editar Perfil</h2>
+            <form id="form-editar-perfil">
+                <input type="text" name="nome_completo" placeholder="Nome Completo" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="tel" name="numero_telemovel" placeholder="Número do Telefone" required>
+                <select name="id_departamento" id="select-departamento" required>
+                    <option value="">Selecione o departamento</option>
+                </select>
+                <button type="submit" class="btn-save">Salvar Alterações</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para avaliar pré-monografia -->
+    <div id="modal-avaliar-premonografia" class="modal">
+        <div class="modal-content large">
+            <span class="close" onclick="fecharModalAvaliacao()">&times;</span>
+            <h2>Avaliar Pré-Monografia</h2>
+            <div class="evaluation-details" id="detalhes-premonografia"></div>
+            <form id="form-avaliar-premonografia">
+                <input type="hidden" name="id_pre_monografia" value="">
+                <select name="estado" required>
+                    <option value="">Selecione o estado</option>
+                    <option value="Em Revisão">Em Revisão</option>
+                    <option value="Aprovada">Aprovada</option>
+                    <option value="Rejeitada">Rejeitada</option>
+                </select>
+                <textarea name="feedback" placeholder="Feedback detalhado" rows="5" required></textarea>
+                <button type="submit" class="btn-save">Enviar Avaliação</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para avaliar monografia -->
+    <div id="modal-avaliar-monografia" class="modal">
+        <div class="modal-content large">
+            <span class="close" onclick="fecharModalAvaliacao()">&times;</span>
+            <h2>Avaliar Monografia</h2>
+            <div class="evaluation-details" id="detalhes-monografia"></div>
+            <form id="form-avaliar-monografia">
+                <input type="hidden" name="id_monografia" value="">
+                <select name="estado" required>
+                    <option value="">Selecione o estado</option>
+                    <option value="Em Revisão">Em Revisão</option>
+                    <option value="Aprovada">Aprovada</option>
+                    <option value="Rejeitada">Rejeitada</option>
+                    <option value="Defendida">Defendida</option>
+                </select>
+                <input type="number" name="nota" placeholder="Nota (0.00 - 20.00)" min="0" max="20" step="0.01" required>
+                <textarea name="feedback" placeholder="Feedback detalhado" rows="5" required></textarea>
+                <button type="submit" class="btn-save">Enviar Avaliação</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para responder solicitação -->
+    <div id="modal-responder-solicitacao" class="modal">
+        <div class="modal-content large">
+            <span class="close" onclick="fecharModalSolicitacao()">&times;</span>
+            <h2>Responder Solicitação</h2>
+            <div class="request-details" id="detalhes-solicitacao"></div>
+            <form id="form-responder-solicitacao">
+                <input type="hidden" name="id_solicitacao" value="">
+                <div class="form-group">
+                    <label for="estado-resposta">Resposta:</label>
+                    <select name="estado" id="estado-resposta" required>
+                        <option value="">Selecione a resposta</option>
+                        <option value="Aprovada">Aprovar</option>
+                        <option value="Recusada">Recusar</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="resposta-orientador">Mensagem de Resposta:</label>
+                    <textarea name="resposta" id="resposta-orientador" placeholder="Digite sua resposta..." rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn-save">Enviar Resposta</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../JavaScript/dashboard_orientador.js"></script>
+</body>
+</html>

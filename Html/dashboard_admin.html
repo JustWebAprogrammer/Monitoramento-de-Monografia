@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Administrador</title>
+    <link rel="stylesheet" href="../Css/dashboard_admin.css">
+</head>
+<body>
+    <header class="dashboard-header">
+        <h1>Sistema de Controle de Monografias - Administração</h1>
+        <div class="user-info">
+            <span>Bem-vindo, <span id="nome-admin">Administrador</span></span>
+            <a href="../Php/logout.php" class="logout-btn">Sair</a>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <!-- Informações do Administrador -->
+        <section class="info-section">
+            <h2>Minhas Informações</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>Nome:</label>
+                    <span id="info-nome"></span>
+                </div>
+                <div class="info-item">
+                    <label>Email:</label>
+                    <span id="info-email"></span>
+                </div>
+                <div class="info-item">
+                    <label>Telefone:</label>
+                    <span id="info-telefone"></span>
+                </div>
+                <div class="info-item">
+                    <label>Função:</label>
+                    <span>Administrador</span>
+                </div>
+            </div>
+            <button class="btn-edit" onclick="editarPerfil()">Editar Perfil</button>
+        </section>
+
+        <!-- Estatísticas Gerais -->
+        <section class="stats-section">
+            <h2>Estatísticas Gerais do Sistema</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Estudantes</h3>
+                    <div class="stat-number" id="stat-estudantes">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Orientadores</h3>
+                    <div class="stat-number" id="stat-orientadores">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Cursos</h3>
+                    <div class="stat-number" id="stat-cursos">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Disciplinas</h3>
+                    <div class="stat-number" id="stat-disciplinas">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Pré-Monografias</h3>
+                    <div class="stat-number" id="stat-premonografias">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Monografias</h3>
+                    <div class="stat-number" id="stat-monografias">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Certificados Emitidos</h3>
+                    <div class="stat-number" id="stat-certificados">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Pagamentos Pendentes</h3>
+                    <div class="stat-number" id="stat-pagamentos">0</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gerenciamento de Usuários -->
+        <section class="users-section">
+            <h2>Gerenciamento de Usuários</h2>
+            <div class="filters">
+                <select id="filtro-funcao">
+                    <option value="">Todos os tipos</option>
+                    <option value="Estudante">Estudantes</option>
+                    <option value="Orientador">Orientadores</option>
+                    <option value="Administrador">Administradores</option>
+                    <option value="Recepcionista">Recepcionistas</option>
+                </select>
+                <button class="btn-add" onclick="adicionarUsuario()">Adicionar Usuário</button>
+            </div>
+            <div class="users-list" id="lista-usuarios">
+                <div class="empty-state">
+                    <p>Carregando usuários...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gerenciamento de Cursos -->
+        <section class="courses-section">
+            <h2>Gerenciamento de Cursos</h2>
+            <div class="section-header">
+                <button class="btn-add" onclick="adicionarCurso()">Adicionar Curso</button>
+            </div>
+            <div class="courses-list" id="lista-cursos">
+                <div class="empty-state">
+                    <p>Carregando cursos...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gerenciamento de Disciplinas -->
+        <section class="disciplines-section">
+            <h2>Gerenciamento de Disciplinas</h2>
+            <div class="section-header">
+                <button class="btn-add" onclick="adicionarDisciplina()">Adicionar Disciplina</button>
+            </div>
+            <div class="disciplines-list" id="lista-disciplinas-admin">
+                <div class="empty-state">
+                    <p>Carregando disciplinas...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Atribuição de Notas -->
+        <section class="grades-section">
+            <h2>Atribuição de Notas</h2>
+            <div class="section-header">
+                <p>Atribua notas aos estudantes em disciplinas específicas</p>
+            </div>
+            <div class="grades-controls">
+                <div class="grade-selectors">
+                    <select id="select-disciplina-nota" onchange="carregarEstudantesParaNotas()">
+                        <option value="">Selecione uma disciplina</option>
+                        <!-- Opções carregadas dinamicamente -->
+                    </select>
+                    <select id="select-estudante-nota" onchange="carregarNotasEstudante()">
+                        <option value="">Selecione um estudante</option>
+                        <!-- Opções carregadas dinamicamente -->
+                    </select>
+                </div>
+                <div class="grades-form" id="form-notas-container" style="display: none;">
+                    <h3>Atribuir Notas</h3>
+                    <form id="form-notas">
+                        <input type="hidden" id="nota-id-estudante" name="id_estudante">
+                        <input type="hidden" id="nota-id-disciplina" name="id_disciplina">
+                        
+                        <div class="grade-inputs">
+                            <div class="grade-input">
+                                <label for="nota1">Nota 1 (0-20):</label>
+                                <input type="number" id="nota1" name="nota1" min="0" max="20" step="0.1" 
+                                       oninput="calcularNotaFinal()" placeholder="0-20">
+                            </div>
+                            <div class="grade-input">
+                                <label for="nota2">Nota 2 (0-20):</label>
+                                <input type="number" id="nota2" name="nota2" min="0" max="20" step="0.1"
+                                       oninput="calcularNotaFinal()" placeholder="0-20">
+                            </div>
+                            <div class="grade-input">
+                                <label for="nota3">Nota 3 (0-20):</label>
+                                <input type="number" id="nota3" name="nota3" min="0" max="20" step="0.1"
+                                       oninput="calcularNotaFinal()" placeholder="0-20">
+                            </div>
+                        </div>
+                        
+                        <div class="grade-result">
+                            <label>Nota Final:</label>
+                            <span id="nota-final-calculada">0.00</span>
+                            <small>(Média das 3 notas)</small>
+                        </div>
+                        
+                        <button type="submit" class="btn-save">Salvar Notas</button>
+                    </form>
+                </div>
+            </div>
+            <div class="grades-list" id="lista-notas-disciplina">
+                <div class="empty-state">
+                    <p>Selecione uma disciplina para ver as notas atribuídas</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gestão de Departamentos e Gestores -->
+        <section class="departments-section">
+            <h2>Gestão de Departamentos</h2>
+            <div class="section-header">
+                <p>Defina orientadores como gestores dos departamentos</p>
+            </div>
+            <div class="departments-list" id="lista-departamentos">
+                <div class="empty-state">
+                    <p>Carregando departamentos...</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal para editar perfil -->
+    <div id="modal-editar" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fecharModal()">&times;</span>
+            <h2>Editar Perfil</h2>
+            <form id="form-editar-perfil">
+                <input type="text" name="nome_completo" placeholder="Nome Completo" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="tel" name="numero_telemovel" placeholder="Número do Telefone" required>
+                <button type="submit" class="btn-save">Salvar Alterações</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para adicionar/editar usuário -->
+    <div id="modal-usuario" class="modal">
+        <div class="modal-content large">
+            <span class="close" onclick="fecharModalUsuario()">&times;</span>
+            <h2 id="modal-usuario-title">Adicionar Usuário</h2>
+            <form id="form-usuario">
+                <input type="hidden" name="id_usuario" value="">
+                <select name="funcao" id="select-funcao" required onchange="alterarCamposUsuario()">
+                    <option value="">Selecione o tipo</option>
+                    <option value="Estudante">Estudante</option>
+                    <option value="Orientador">Orientador</option>
+                    <option value="Administrador">Administrador</option>
+                    <option value="Recepcionista">Recepcionista</option>
+                </select>
+                <input type="text" name="nome_completo" placeholder="Nome Completo" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="tel" name="numero_telemovel" placeholder="Número do Telefone" required>
+                <input type="password" name="password" placeholder="Senha" id="campo-password">
+                <div id="campos-especificos"></div>
+                <button type="submit" class="btn-save">Salvar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para adicionar/editar curso -->
+    <div id="modal-curso" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fecharModalCurso()">&times;</span>
+            <h2 id="modal-curso-title">Adicionar Curso</h2>
+            <form id="form-curso">
+                <input type="hidden" name="id_curso" value="">
+                <input type="text" name="nome_curso" placeholder="Nome do Curso" required>
+                <input type="number" name="duracao_anos" placeholder="Duração (anos)" min="1" required>
+                <select name="id_preco" required>
+                    <option value="">Selecione o preço</option>
+                    <!-- Opções carregadas dinamicamente -->
+                </select>
+                <select name="id_departamento" required>
+                    <option value="">Selecione o departamento</option>
+                    <!-- Opções carregadas dinamicamente -->
+                </select>
+                <button type="submit" class="btn-save">Salvar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para adicionar/editar disciplina -->
+    <div id="modal-disciplina" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fecharModalDisciplina()">&times;</span>
+            <h2 id="modal-disciplina-title">Adicionar Disciplina</h2>
+            <form id="form-disciplina">
+                <input type="hidden" name="id_disciplina" value="">
+                <input type="text" name="nome_disciplina" placeholder="Nome da Disciplina" required>
+                <select name="id_curso" required>
+                    <option value="">Selecione o curso</option>
+                    <!-- Opções carregadas dinamicamente -->
+                </select>
+                <input type="number" name="ano" placeholder="Ano" min="1" max="6" required>
+                <input type="number" name="semestre" placeholder="Semestre" min="1" max="2" required>
+                <select name="id_orientador">
+                    <option value="">Orientador Responsável (opcional)</option>
+                    <!-- Opções carregadas dinamicamente -->
+                </select>
+                <button type="submit" class="btn-save">Salvar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para definir gestor de departamento -->
+    <div id="modal-gestor" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fecharModalGestor()">&times;</span>
+            <h2 id="modal-gestor-title">Definir Gestor do Departamento</h2>
+            <div class="modal-info">
+                <p><strong>Departamento:</strong> <span id="info-departamento-nome"></span></p>
+                <p><strong>Gestor Atual:</strong> <span id="info-gestor-atual">Sem gestor</span></p>
+            </div>
+            <div class="orientadores-list" id="lista-orientadores-departamento">
+                <div class="empty-state">
+                    <p>Carregando orientadores...</p>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-remove" onclick="removerGestor()" id="btn-remover-gestor" style="display: none;">Remover Gestor</button>
+                <button class="btn-cancel" onclick="fecharModalGestor()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../JavaScript/dashboard_admin.js"></script>
+</body>
+</html>

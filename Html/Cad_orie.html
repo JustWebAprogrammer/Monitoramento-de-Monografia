@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../Css/cadastro.css">
+    <title>Cadastro do Orientador</title>
+</head>
+<body>
+    <div class="cadastro-container">
+        <h2>Cadastro do Orientador</h2>
+        <form action="../Php/cad_orientador.php" method="POST">
+            <input type="text" name="nome_completo" placeholder="Nome Completo" required>
+            <input type="tel" name="numero_telemovel" placeholder="Número do Telefone" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Senha" required>
+            <input type="password" name="confirm_password" placeholder="Confirmar Senha" required>
+
+            <select name="id_departamento" id="select-departamento-cadastro" required>
+                <option value="">Selecione o departamento</option>
+            </select>
+
+            <button type="submit">Cadastrar</button>
+        </form>
+
+        <div class="links">
+            <a href="Login.html">Voltar ao Login</a>
+        </div>
+    </div>
+
+    <script>
+        // Carregar departamentos no select quando a página carrega
+        document.addEventListener('DOMContentLoaded', function() {
+            carregarDepartamentos();
+        });
+
+        // Função para carregar departamentos
+        function carregarDepartamentos() {
+            const select = document.getElementById('select-departamento-cadastro');
+            if (!select) return;
+
+            select.innerHTML = '<option value="">Carregando...</option>';
+
+            fetch('../Php/get_departamentos.php')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success && data.data.departamentos.length > 0) {
+                        select.innerHTML = '<option value="">Selecione o departamento</option>';
+                        data.data.departamentos.forEach(departamento => {
+                            const option = document.createElement('option');
+                            option.value = departamento.id_departamento;
+                            option.textContent = departamento.nome_departamento;
+                            select.appendChild(option);
+                        });
+                    } else {
+                        select.innerHTML = '<option value="">Nenhum departamento disponível</option>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Erro ao carregar departamentos:', error);
+                    select.innerHTML = '<option value="">Erro ao carregar</option>';
+                });
+        }
+    </script>
+</body>
+</html>

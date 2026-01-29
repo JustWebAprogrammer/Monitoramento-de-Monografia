@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Estudante</title>
+    <link rel="stylesheet" href="../Css/dashboard.css?v=4">
+</head>
+<body>
+    <header class="dashboard-header">
+        <h1>Sistema de Controle de Monografias</h1>
+        <div class="user-info">
+            <span>Bem-vindo, <span id="nome-estudante">Estudante</span></span>
+            <a href="../Php/logout.php" class="logout-btn">Sair</a>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <!-- Informações do Estudante -->
+        <section class="info-section">
+            <h2>Minhas Informações</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>Nome:</label>
+                    <span id="info-nome"></span>
+                </div>
+                <div class="info-item">
+                    <label>Email:</label>
+                    <span id="info-email"></span>
+                </div>
+                <div class="info-item">
+                    <label>Telefone:</label>
+                    <span id="info-telefone"></span>
+                </div>
+                <div class="info-item">
+                    <label>Curso:</label>
+                    <span id="info-curso"></span>
+                </div>
+                <div class="info-item">
+                    <label>Ano Atual:</label>
+                    <span id="info-ano"></span>
+                </div>
+                <div class="info-item">
+                    <label>Estado:</label>
+                    <span id="info-estado"></span>
+                </div>
+            </div>
+            <button class="btn-edit" onclick="editarPerfil()">Editar Perfil</button>
+        </section>
+
+        <!-- Botões de Ação -->
+        <section class="actions-section">
+            <h2>Ações</h2>
+            <div class="actions-grid">
+                <button class="btn-action" onclick="verCurriculo()">Ver Currículo Acadêmico</button>
+                <button class="btn-action" onclick="verPagamento()">Ver Status Pagamento</button>
+                <button class="btn-action" onclick="enviarSolicitacao()">Enviar Solicitação ao Orientador</button>
+            </div>
+        </section>
+
+        <!-- Solicitações ao Orientador -->
+        <section class="requests-section">
+            <h2>Solicitações ao Orientador</h2>
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filtrarSolicitacoes('todas')">Todas</button>
+                <button class="filter-btn" onclick="filtrarSolicitacoes('pendente')">Pendente</button>
+                <button class="filter-btn" onclick="filtrarSolicitacoes('aprovada')">Aprovada</button>
+                <button class="filter-btn" onclick="filtrarSolicitacoes('recusada')">Recusada</button>
+            </div>
+            <div class="requests-list" id="lista-solicitacoes">
+                <div class="empty-state">
+                    <p>Nenhuma solicitação enviada ainda.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upload de Documentos -->
+        <section class="upload-section">
+            <h2>Upload de Documentos</h2>
+            <div class="upload-grid">
+                <div class="upload-card">
+                    <h3>Pré-Monografia</h3>
+                    <form id="form-premonografia" enctype="multipart/form-data">
+                        <input type="text" name="titulo" placeholder="Título do Pré-Monografia" required>
+                        <textarea name="descricao" placeholder="Descrição" rows="3"></textarea>
+                        <input type="file" name="arquivo" accept=".pdf,.doc,.docx" required>
+                        <button type="submit" class="btn-upload">Enviar Pré-Monografia</button>
+                    </form>
+                </div>
+
+                <div class="upload-card">
+                    <h3>Monografia</h3>
+                    <form id="form-monografia" enctype="multipart/form-data">
+                        <input type="text" name="titulo" placeholder="Título da Monografia" required>
+                        <textarea name="descricao" placeholder="Descrição" rows="3"></textarea>
+                        <input type="file" name="arquivo" accept=".pdf,.doc,.docx" required>
+                        <button type="submit" class="btn-upload">Enviar Monografia</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Status dos Documentos -->
+        <section class="status-section">
+            <h2>Status dos Documentos</h2>
+            <div class="status-grid">
+                <div class="status-card">
+                    <h3>Pré-Monografia</h3>
+                    <div class="status-info">
+                        <p><strong>Estado:</strong> <span id="status-premonografia">Não submetida</span></p>
+                        <p><strong>Data Submissão:</strong> <span id="data-premonografia">-</span></p>
+                        <p><strong>Feedback:</strong> <span id="feedback-premonografia">-</span></p>
+                    </div>
+                    <button class="btn-view-preprojects" onclick="abrirMenuPreProjetos()">Ver Pré-Projetos</button>
+                </div>
+
+                <div class="status-card">
+                    <h3>Monografia</h3>
+                    <div class="status-info">
+                        <p><strong>Estado:</strong> <span id="status-monografia">Não submetida</span></p>
+                        <p><strong>Data Submissão:</strong> <span id="data-monografia">-</span></p>
+                        <p><strong>Nota:</strong> <span id="nota-monografia">-</span></p>
+                        <p><strong>Feedback:</strong> <span id="feedback-monografia">-</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal para editar perfil -->
+    <div id="modal-editar" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fecharModal()">&times;</span>
+            <h2>Editar Perfil</h2>
+            <form id="form-editar-perfil">
+                <input type="text" name="nome_completo" placeholder="Nome Completo" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="tel" name="numero_telemovel" placeholder="Número do Telefone" required>
+                <button type="submit" class="btn-save">Salvar Alterações</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para enviar solicitação -->
+    <div id="modal-solicitacao" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fecharModalSolicitacao()">&times;</span>
+            <h2>Enviar Solicitação ao Orientador</h2>
+            <form id="form-enviar-solicitacao">
+                <div class="form-group">
+                    <label for="select-orientador">Orientador:</label>
+                    <select name="id_orientador" id="select-orientador" required>
+                        <option value="">Selecione um orientador</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="mensagem-solicitacao">Mensagem:</label>
+                    <textarea name="mensagem" id="mensagem-solicitacao" placeholder="Digite sua solicitação..." rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn-save">Enviar Solicitação</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para lista de pré-projetos -->
+    <div id="modal-preprojetos" class="modal">
+        <div class="modal-content large">
+            <span class="close" onclick="fecharModalPreProjetos()">&times;</span>
+            <h2>Meus Pré-Projetos</h2>
+            <div class="preprojects-list" id="lista-preprojetos">
+                <div class="empty-state">
+                    <p>Nenhum pré-projeto encontrado.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para detalhes do pré-projeto -->
+    <div id="modal-preprojeto-detalhes" class="modal">
+        <div class="modal-content large">
+            <span class="close" onclick="fecharModalPreProjetoDetalhes()">&times;</span>
+            <h2>Detalhes do Pré-Projeto</h2>
+            <div id="detalhes-preprojeto">
+                <div class="empty-state">
+                    <p>Carregando...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../JavaScript/dashboard_estudante.js?v=4"></script>
+</body>
+</html>

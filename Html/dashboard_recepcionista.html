@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Recepcionista</title>
+    <link rel="stylesheet" href="../Css/dashboard_recepcionista.css">
+</head>
+<body>
+    <header class="dashboard-header">
+        <h1>Sistema de Controle de Monografias - Recepção</h1>
+        <div class="user-info">
+            <span>Bem-vindo, <span id="nome-recepcionista">Recepcionista</span></span>
+            <a href="../Php/logout.php" class="logout-btn">Sair</a>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <!-- Informações do Recepcionista -->
+        <section class="info-section">
+            <h2>Minhas Informações</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>Nome:</label>
+                    <span id="info-nome"></span>
+                </div>
+                <div class="info-item">
+                    <label>Email:</label>
+                    <span id="info-email"></span>
+                </div>
+                <div class="info-item">
+                    <label>Telefone:</label>
+                    <span id="info-telefone"></span>
+                </div>
+                <div class="info-item">
+                    <label>Função:</label>
+                    <span>Recepcionista</span>
+                </div>
+            </div>
+            <button class="btn-edit" onclick="editarPerfil()">Editar Perfil</button>
+        </section>
+
+        <!-- Pesquisa de Alunos -->
+        <section class="search-section">
+            <h2>Pesquisa de Alunos</h2>
+            <div class="search-form">
+                <div class="search-inputs">
+                    <select id="tipo-busca">
+                        <option value="nome">Nome</option>
+                        <option value="email">Email</option>
+                        <option value="curso">Curso</option>
+                        <option value="numero">Número Telefone</option>
+                    </select>
+                    <input type="text" id="termo-busca" placeholder="Digite o termo de busca..." onkeypress="buscarEnter(event)">
+                    <button class="btn-search" onclick="pesquisarAlunos()">Buscar</button>
+                    <button class="btn-clear" onclick="limparBusca()">Limpar</button>
+                </div>
+            </div>
+            <div class="search-results" id="resultados-busca">
+                <div class="empty-state">
+                    <p>Use os campos acima para pesquisar alunos</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pagamentos Pendentes -->
+        <section class="payments-section">
+            <h2>Pagamentos Pendentes</h2>
+            <div class="payments-list" id="lista-pagamentos">
+                <div class="empty-state">
+                    <p>Carregando pagamentos...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Emissão de Facturas -->
+        <section class="invoice-section">
+            <h2>Emissão de Facturas</h2>
+            <div class="invoice-form">
+                <form id="form-emitir-factura">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="id_estudante_factura">ID do Estudante:</label>
+                            <input type="number" id="id_estudante_factura" name="id_estudante" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="id_preco">Tipo de Serviço:</label>
+                            <select id="id_preco" name="id_preco" required>
+                                <option value="">Carregando...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="ano_lectivo">Ano Lectivo:</label>
+                            <input type="text" id="ano_lectivo" name="ano_lectivo" placeholder="2024/2025" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="periodo">Período:</label>
+                            <select id="periodo" name="periodo" required>
+                                <option value="Anual">Anual</option>
+                                <option value="1º Semestre">1º Semestre</option>
+                                <option value="2º Semestre">2º Semestre</option>
+                                <option value="Trimestral">Trimestral</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="observacoes_factura">Observações:</label>
+                        <textarea id="observacoes_factura" name="observacoes" rows="3" placeholder="Observações adicionais..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Emitir Factura</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Histórico de Pagamentos -->
+        <section class="history-section">
+            <h2>Histórico de Pagamentos</h2>
+            <div class="history-list" id="lista-historico">
+                <div class="empty-state">
+                    <p>Carregando histórico...</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal para editar perfil -->
+    <div id="modal-editar" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fecharModal()">&times;</span>
+            <h2>Editar Perfil</h2>
+            <form id="form-editar-perfil">
+                <input type="text" name="nome_completo" placeholder="Nome Completo" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="tel" name="numero_telemovel" placeholder="Número do Telefone" required>
+                <button type="submit" class="btn-save">Salvar Alterações</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para confirmar pagamento -->
+    <div id="modal-confirmar-pagamento" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fecharModalPagamento()">&times;</span>
+            <h2>Confirmar Pagamento</h2>
+            <div class="payment-details" id="detalhes-pagamento"></div>
+            <form id="form-confirmar-pagamento">
+                <input type="hidden" name="id_factura" value="">
+                <select name="metodo_pagamento" required>
+                    <option value="">Selecione o método</option>
+                    <option value="Transferência">Transferência</option>
+                    <option value="Multicaixa">Multicaixa</option>
+                    <option value="Dinheiro">Dinheiro</option>
+                    <option value="TPA">TPA</option>
+                </select>
+                <input type="text" name="referencia_pagamento" placeholder="Referência do pagamento" required>
+                <textarea name="observacoes" placeholder="Observações adicionais..." rows="3"></textarea>
+                <button type="submit" class="btn-save">Confirmar Pagamento</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../JavaScript/dashboard_recepcionista.js"></script>
+</body>
+</html>

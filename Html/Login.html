@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Controle de Monografias</title>
+    <link rel="stylesheet" href="../Css/login.css">
+</head>
+<body>
+    <div class="login-container">
+        <h2>Login</h2>
+        <form action="../Php/login.php" method="POST">
+            <input type="email" name="email" placeholder="Digite o seu Email" required>
+            <input type="password" name="password" placeholder="Senha" required>
+            <button type="submit">INICIAR</button>
+        </form>
+
+        <div class="links">
+            <p>Não tem conta?</p>
+            <a href="Cad_Adm.html">Cadastrar como Administrador</a><br>
+            <a href="Cad_aluno.html">Cadastrar como Estudante</a><br>
+            <a href="Cad_orie.html">Cadastrar como Orientador</a>
+            <br><br>
+            <a href="../Php/test_db.php" style="color: #666; font-size: 0.9em;">[Testar Conexão BD]</a>
+        </div>
+    </div>
+
+    <script src="../JavaScript/login.js"></script>
+</body>
+</html>

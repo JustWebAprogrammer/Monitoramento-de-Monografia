@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../Css/cadastro.css">
+    <title>Cadastro do Estudante</title>
+</head>
+<body>
+    <div class="cadastro-container">
+        <h2>Cadastro do Estudante</h2>
+        <form action="../Php/cad_estudante.php" method="POST">
+            <input type="text" name="nome_completo" placeholder="Nome Completo" required>
+            <input type="tel" name="numero_telemovel" placeholder="Número do Telefone" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Senha" required>
+            <input type="password" name="confirm_password" placeholder="Confirmar Senha" required>
+
+            <select name="id_curso" required>
+                <option value="">Selecione o Curso</option>
+                <!-- Cursos serão carregados dinamicamente do banco -->
+            </select>
+
+            <input type="number" name="ano_current" placeholder="Ano Atual (ex: 1, 2, 3)" min="1" max="5" required>
+
+            <button type="submit">Cadastrar</button>
+        </form>
+
+        <div class="links">
+            <a href="Login.html">Voltar ao Login</a>
+        </div>
+    </div>
+
+    <script src="../JavaScript/cad_estudante.js"></script>
+</body>
+</html>
